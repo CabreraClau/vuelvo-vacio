@@ -15,6 +15,8 @@ Una suscripción vigente permite publicar viajes nuevos con ese camión. El venc
 
 La activación se implementa como un caso de uso del módulo `subscriptions`. Una futura pasarela deberá llamar a ese mismo caso de uso y no insertar reglas de pago en `fleet` o `marketplace`.
 
+Estado de implementación: el incremento actual muestra el plan mensual únicamente como demostración en Perfil. No existe todavía el módulo `subscriptions`, no se registran períodos y la API no restringe publicaciones.
+
 ## Consecuencias
 
 Positivas:

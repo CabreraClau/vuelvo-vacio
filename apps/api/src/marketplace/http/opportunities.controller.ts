@@ -1,17 +1,15 @@
 import { Controller, Get } from '@nestjs/common';
-import { ListFeaturedOpportunitiesUseCase } from '../application/list-featured-opportunities.use-case';
+import { MarketplaceService } from '../application/marketplace.service';
 import { Opportunity } from '../domain/opportunity';
 
 @Controller('opportunities')
 export class OpportunitiesController {
-  constructor(
-    private readonly listFeaturedOpportunities: ListFeaturedOpportunitiesUseCase,
-  ) {}
+  constructor(private readonly marketplace: MarketplaceService) {}
 
   @Get()
   list(): { opportunities: readonly Opportunity[] } {
     return {
-      opportunities: this.listFeaturedOpportunities.execute(),
+      opportunities: this.marketplace.listOpportunities(),
     };
   }
 }

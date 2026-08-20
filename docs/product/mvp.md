@@ -13,31 +13,37 @@ Vuelvo Vacío conecta esa capacidad con empresas que necesitan mover mercadería
 
 Una organización podrá cumplir ambos roles, aunque la experiencia inicial priorice la tarea que quiere realizar en cada momento.
 
-## Ciclo que debe validar el MVP
+## Flujo validado por este incremento
 
 ```text
-Viaje publicado
-  + carga compatible
-  -> solicitud o cotización
-  -> aceptación
-  -> contacto habilitado
-  -> operación completada o cancelada
+publicar viaje de retorno o carga
+  -> consultar y filtrar oportunidades
+  -> ver el detalle de una oportunidad
+  -> revisar las publicaciones en Actividad
 ```
 
-## Alcance funcional
+## Funciones disponibles
 
-1. Registro e ingreso.
-2. Perfil básico y datos de contacto.
-3. Registro de camiones.
-4. Publicación de viajes con capacidad disponible.
-5. Publicación de cargas.
-6. Búsqueda y matching básico por ruta, fecha y capacidad.
-7. Solicitudes y cotizaciones.
-8. Aceptación o rechazo.
-9. Contacto por WhatsApp después de aceptar.
-10. Confirmación de operación completada o cancelada.
-11. Notificaciones dentro de la aplicación.
-12. Backoffice básico para verificación y soporte manual.
+1. Navegación mobile-first por Inicio, Buscar/Oportunidades, Publicar, Actividad y Perfil.
+2. Publicación de viajes con capacidad disponible.
+3. Publicación de cargas.
+4. Consulta y filtro en la web de oportunidades por origen y destino.
+5. Detalle de la oportunidad seleccionada.
+6. Consulta de viajes y cargas publicados desde Actividad, con filtros Todo, Viajes y Cargas.
+7. Perfil demostrativo que explica el plan mensual por camión.
+
+La API expone `GET` y `POST` para `/api/trips` y `/api/shipments`, además de `GET /api/opportunities`. El filtro y el detalle se resuelven en el cliente sobre esa lista; no hay parámetros de consulta ni ruta de detalle.
+
+## Límite de datos actual
+
+Los viajes y cargas se almacenan en memoria dentro del proceso de NestJS:
+
+- reiniciar la API elimina las publicaciones creadas y restaura las semillas;
+- dos instancias de la API no comparten datos;
+- no hay usuarios, sesiones ni propiedad de publicaciones;
+- los datos actuales son solamente de demostración.
+
+Esta decisión es deliberada y transitoria: permite validar el flujo antes de agregar infraestructura. El siguiente incremento técnico extrae la persistencia detrás de un puerto para usar PostgreSQL e incorpora autenticación. Hasta entonces, no se deben cargar datos sensibles ni usar la aplicación para coordinar operaciones reales.
 
 ## Modelo comercial inicial
 
@@ -46,20 +52,20 @@ Viaje publicado
 - La habilitación se gestiona manualmente durante el piloto.
 - No se cobra comisión por cada operación.
 
-## Fuera del MVP
+El Perfil comunica este modelo, pero la API todavía no registra ni hace cumplir suscripciones.
 
-- Pagos integrados.
-- GPS y mapas avanzados.
-- Chat interno.
-- Aplicaciones nativas.
-- Optimización de rutas e inteligencia artificial.
-- Seguros, facturación y documentación automatizada.
-- Múltiples paradas o combinaciones complejas de cargas.
+## No incluido en este incremento
 
-## Señales de validación
+- autenticación y autorización;
+- persistencia después de reiniciar la API;
+- solicitudes, cotizaciones o aceptación de operaciones;
+- contacto entre las partes;
+- pagos o aplicación efectiva del plan mensual;
+- mapas, GPS, chat o notificaciones externas.
 
-- Viajes de retorno publicados.
-- Cargas publicadas y matches compatibles.
-- Solicitudes aceptadas.
-- Operaciones efectivamente completadas.
-- Transportistas y empresas que vuelven a utilizar el producto.
+## Señales para validar este incremento
+
+- una persona completa ambos formularios desde un celular;
+- la publicación aparece en Actividad sin recargar manualmente;
+- los filtros permiten reducir las oportunidades por ruta;
+- el contrato entre la web y la API permanece claro antes de agregar persistencia.

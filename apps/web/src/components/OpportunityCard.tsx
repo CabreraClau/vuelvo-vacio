@@ -2,6 +2,7 @@ import type { Opportunity } from "../types/opportunity";
 
 type OpportunityCardProps = {
   opportunity: Opportunity;
+  onOpen: (opportunity: Opportunity) => void;
 };
 
 const numberFormatter = new Intl.NumberFormat("es-UY");
@@ -22,7 +23,7 @@ function formatDeparture(opportunity: Opportunity) {
   }).format(date);
 }
 
-export function OpportunityCard({ opportunity }: OpportunityCardProps) {
+export function OpportunityCard({ opportunity, onOpen }: OpportunityCardProps) {
   const capacity = [
     opportunity.availableKg
       ? `${numberFormatter.format(opportunity.availableKg)} kg`
@@ -40,7 +41,7 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
         <span className="departure-pill">
           <span aria-hidden="true">◷</span> {formatDeparture(opportunity)}
         </span>
-        <span className="compatibility-pill">Ruta compatible</span>
+        <span className="compatibility-pill">Viaje disponible</span>
       </div>
 
       <div className="route" aria-label={`${opportunity.origin} a ${opportunity.destination}`}>
@@ -87,7 +88,12 @@ export function OpportunityCard({ opportunity }: OpportunityCardProps) {
         ) : null}
       </div>
 
-      <button className="card-action" type="button">
+      <button
+        className="card-action"
+        type="button"
+        onClick={() => onOpen(opportunity)}
+        aria-label={`Ver oportunidad de ${opportunity.origin} a ${opportunity.destination}`}
+      >
         Ver oportunidad <span aria-hidden="true">→</span>
       </button>
     </article>

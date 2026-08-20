@@ -8,6 +8,7 @@ Este directorio registra las decisiones que condicionan el código de **Vuelvo V
 - [ADR-0002: TypeScript de extremo a extremo y pnpm](./adr/0002-typescript-y-pnpm.md).
 - [ADR-0003: suscripción mensual manual por camión](./adr/0003-suscripcion-manual-por-camion.md).
 - [ADR-0004: infraestructura mínima durante el MVP](./adr/0004-infraestructura-minima.md).
+- [ADR-0005: almacenamiento transitorio en memoria](./adr/0005-almacenamiento-en-memoria.md).
 
 ## Cómo mantener estos documentos
 

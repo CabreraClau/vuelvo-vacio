@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
-import { ListFeaturedOpportunitiesUseCase } from './application/list-featured-opportunities.use-case';
+import { MarketplaceService } from './application/marketplace.service';
 import { OpportunitiesController } from './http/opportunities.controller';
+import { ShipmentsController } from './http/shipments.controller';
+import { TripsController } from './http/trips.controller';
 
 @Module({
-  controllers: [OpportunitiesController],
-  providers: [ListFeaturedOpportunitiesUseCase],
+  controllers: [OpportunitiesController, TripsController, ShipmentsController],
+  providers: [MarketplaceService],
 })
 export class MarketplaceModule {}

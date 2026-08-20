@@ -15,6 +15,8 @@ Los módulos iniciales son `identity`, `fleet`, `marketplace`, `subscriptions`, 
 
 Las capas se aplican según la complejidad real. No se obliga a crear abstracciones o carpetas sin contenido.
 
+Estado de implementación: en el incremento actual solo existe `marketplace`, con estado transitorio en memoria dentro de su servicio de aplicación. Los demás nombres fijan límites si esas responsabilidades se incorporan; no representan funciones disponibles ni una promesa de construirlas.
+
 ## Consecuencias
 
 Positivas:
