@@ -1,0 +1,19 @@
+{
+  "name": "vuelvo-vacio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Marketplace mobile-first de cargas de retorno para Uruguay.",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22.12 <25",
+    "pnpm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --stream dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test",
+    "check": "pnpm typecheck && pnpm test && pnpm build",
+    "start": "pnpm --filter @vuelvo-vacio/api start"
+  }
+}

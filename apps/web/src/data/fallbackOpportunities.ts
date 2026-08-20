@@ -1,0 +1,43 @@
+import type { Opportunity } from "../types/opportunity";
+
+export const fallbackOpportunities: Opportunity[] = [
+  {
+    id: "demo-mvd-salto",
+    origin: "Montevideo",
+    destination: "Salto",
+    departureLabel: "Hoy · 16:30",
+    vehicleType: "Semirremolque",
+    cargoType: "Carga seca",
+    availableKg: 8_500,
+    availablePallets: 10,
+    detourKm: 4,
+    carrierName: "Transportes del Litoral",
+    verified: true,
+  },
+  {
+    id: "demo-pdu-mvd",
+    origin: "Paysandú",
+    destination: "Montevideo",
+    departureLabel: "Mañana · 07:00",
+    vehicleType: "Furgón cerrado",
+    cargoType: "Mercadería general",
+    availableKg: 4_200,
+    availablePallets: 6,
+    detourKm: 8,
+    carrierName: "Martín Silva",
+    verified: true,
+  },
+  {
+    id: "demo-colonia-mvd",
+    origin: "Colonia del Sacramento",
+    destination: "Montevideo",
+    departureLabel: "Vie 21 · 11:00",
+    vehicleType: "Camión mediano",
+    cargoType: "Carga palletizada",
+    availableKg: 2_800,
+    availablePallets: 4,
+    detourKm: 2,
+    carrierName: "Logística Ruta 1",
+    verified: false,
+  },
+];
